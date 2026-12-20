@@ -1,0 +1,11 @@
+PASS  Five adaptive and six fixed variance identities
+PASS  Restricted degree-four term of the cubic Jacobian
+PASS  Local tangency and a five-setting ambiguity with opposite flow signs
+PASS  Nonlocal shear orbit D and both nonconstant L coefficients
+PASS  two directions, two position probes  degree 4, leading coefficient 94500
+PASS  two directions, one position probe  degree 5, leading coefficient 236250
+PASS  two directions, 3+1  degree 6, leading coefficient 278250
+PASS  two directions, 2+2  degree 6, leading coefficient 551250
+PASS  three directions, one position probe  degree 6, leading coefficient 88200
+PASS  three directions, 2+1+1  degree 7, leading coefficient 88200
+PASS  four directions  degree 7, leading coefficient 860440

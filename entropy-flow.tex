@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{pine}{RGB}{0,91,86}
+\definecolor{ink}{RGB}{26,45,64}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,bookmarks=false,
+pdfauthor={Manny Villegas},
+pdftitle={Entropy flow from five adaptive or six fixed quadrature variances}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{pine}TWO-MODE GAUSSIAN STATES}
+\fancyhead[R]{\sffamily\small\color{ink}Manny Villegas \quad / \quad Preprint}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Entropy flow from quadrature variances}
+\fancyfoot[R]{\sffamily\small\color{pine}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\bfseries\color{pine}#1}\par\nobreak}
+\newcommand{\phead}[2]{\clearpage{\sffamily\small\bfseries\color{pine}#1}\par
+{\sffamily\LARGE\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\by}{\begin{pmatrix}}
+\newcommand{\ey}{\end{pmatrix}}
+\begin{document}
+{\sffamily\small\bfseries\color{pine}PREPRINT \quad / \quad 19 DECEMBER 2026}\par
+{\sffamily\LARGE\bfseries\color{ink}Entropy flow from five adaptive\\[3pt] or six fixed quadrature variances}\par
+{\sffamily\large Manny Villegas}\hspace{0.8em}{\sffamily\small Independent researcher}\par
+\medskip
+\textbf{Abstract.} How many quadrature variances determine the instantaneous entropy rate of one mode without reconstructing the joint state? For two Gaussian modes with a known interaction $gq_1q_2$, $g\ne0$, we prove that the worst-case minimum is six fixed settings or five adaptive settings. Each setting gives the exact population variance of one real quadrature. After three local measurements, the adaptive protocol chooses two quadratures whose variance difference isolates the interaction term. The lower bounds hold already for pure inputs and allow arbitrary deterministic decision rules. Both protocols also work for mixed Gaussian states.
+
+\hd{The measurement problem}
+The input is an unknown centered two-mode Gaussian state at one instant. The Hamiltonian consists of local quadratic terms and the specified interaction. A procedure must recover the signed von Neumann entropy rate of mode 1 for every input using identical preparations. Directions may mix both modes.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Target on the pure family & Fixed & Adaptive\\ \midrule
+Instantaneous entropy rate & 6 & 5\\
+Full covariance, unrestricted [2] & 7 & 7\\ \bottomrule
+\end{tabular}
+\end{center}
+Adaptive choices and the output rule may be arbitrary deterministic functions of earlier answers. Known rescaling of directions is free. No prior energy bound, orbit restriction, joint readout or sampling error is assumed. With $g=0$ the answer is identically zero.
+
+\hd{Normalization and target}
+Take $[q_j,p_k]=i\delta_{jk}$ and write $C=2\Sigma$ for twice the physical symmetrized covariance. The vacuum has $C=I$. Below $V(u)=C(u,u)=2\Var(u)$. Put
+\[
+ A=\by a&b\\ b&c\ey=C|_{(q_1,p_1)},\qquad
+ \binom{x}{y}=\binom{C(q_1,q_2)}{C(p_1,q_2)},\qquad
+ D=ac-b^2,\quad L=bx-ay.
+\]
+The physical symplectic eigenvalue is $\sqrt D/2$. Local terms preserve $\det A$, and the interaction adds $0,-gx,-2gy$ to $\dot a,\dot b,\dot c$. Thus $\dot D=2gL$. Write $N=(\sqrt D-1)/2$. Differentiating the Gaussian entropy $(N+1)\log(N+1)-N\log N$ [3] yields the rate [1]
+\begin{equation}
+ \dot S_1=\frac{g}{2}L\,f(D),\qquad
+ f(D)=\frac1{\sqrt D}\log\frac{\sqrt D+1}{\sqrt D-1},\qquad D>1. \label{rate}
+\end{equation}
+At $D=1$ the rate is zero. Indeed $D(t)\ge1$ is smooth with a minimum, so the occupation $(\sqrt{D(t)}-1)/2$ is $O((t-t_0)^2)$ and the entropy is $O((t-t_0)^2|\log|t-t_0||)$. This also handles a pure marginal of a mixed input.
+
+The setting count is independent of the number of preparations required to estimate each variance.
+
+\phead{01 \quad / \quad CONSTRUCTIONS AND LOWER-BOUND PRINCIPLE}{What the measurements must resolve}
+\hd{Two protocols}
+In both designs start with $q_1,p_1,q_1+p_1$. Their readings give $a,c$ and $b=(V(q_1+p_1)-a-c)/2$. If $D=1$, return zero.
+\begin{itemize}
+\setlength{\itemsep}{4pt}
+\item \textbf{Fixed.} Use $q_2,q_1+q_2,p_1+q_2$ as the other three settings. Polarization recovers $x,y$ separately, hence $L$.
+\item \textbf{Adaptive.} Set $U=bq_1-ap_1$. Measure $U+q_2$ and $U-q_2$. Then
+\[
+ \boxed{\quad L=C(U,q_2)=\tfrac14\big[V(U+q_2)-V(U-q_2)\big].\quad}
+\]
+\end{itemize}
+Equation \eqref{rate} completes both protocols. Neither uses purity. We may therefore prove both lower bounds on pure states alone.
+
+\hd{One last variance cannot resolve two freely varying invariants}
+Call the states with a common list of answers a fiber. Once a prefix of answers has been fixed, all directions used so far and the next direction are fixed too. Each resulting fiber is given by polynomial equations and inequalities in $C$ because pure covariances satisfy $C>0$ and $C\Om C=\Om$, with $\Om$ the standard symplectic matrix in the chosen order.
+
+\textbf{Lemma 1.} If a smooth semialgebraic patch of a prefix fiber has $(D,L)$ of differential rank two somewhere, one further variance cannot determine \eqref{rate} on that fiber.
+
+\emph{Proof.} Restrict to a small two-dimensional semialgebraic slice where $(D,L)$ are coordinates, $D>1$ and $L\ne0$. Such a slice follows by fixing complementary linear coordinates in a regular local chart and shrinking to a neighborhood of invertibility. A final variance is a smooth semialgebraic function on this slice. If nonconstant, a regular level contains a nontrivial semialgebraic arc. If constant, any short semialgebraic arc suffices.
+
+On an arc of constant nonzero rate, either $D$ is constant and so is $L$, or the graph of $1/f(D)$ on an open interval is semialgebraic by projection. The first possibility contradicts the coordinate choice. The second would make $f$ satisfy a nonzero polynomial equation there. Indeed a semialgebraic graph with empty interior is covered by finitely many polynomial zero sets, by writing its defining formula as a finite union of sign conditions. Analytic continuation extends that polynomial identity to $D>1$. This is impossible since $f(1+\epsilon)\sim\log(4/\epsilon)$. In a polynomial in $f$, take the lowest vanishing order in $\epsilon$ among its coefficients and then the highest power of $f$ at that order. This term dominates all others. \hfill$\square$
+
+The only projection fact used here is the Tarski--Seidenberg theorem [4]. The argument assumes no regularity of the adaptive choices or the final decoder.
+
+\phead{02 \quad / \quad PURE COVARIANCES}{Coordinates for the lower bounds}
+Write $\Om(u,v)=[u,v]/i$ for the symplectic form on quadratures. A change to other local canonical pairs preserves $D$. For any such pair $u,P$ on mode 1,
+\[
+ L=-\det C\big((u,P),(q_1,q_2)\big).
+\]
+Here the two lists index the rows and columns of a covariance submatrix. A local canonical change has determinant one. Interchanging the modes also preserves $D,L$ on pure states, as the following chart shows.
+
+\hd{A position block and a symmetric matrix}
+In any local canonical order $(u,v,P,Q)$ with $\Om(u,P)=\Om(v,Q)=1$ and all other cross-pair brackets zero, every pure covariance has the form
+\begin{equation}
+ C=\by X&XR\\ RX&X^{-1}+RXR\ey,\qquad
+ X=\by A_0&x_0\\x_0&B_0\ey>0,\quad R=R\T,\quad \Delta=\det X. \label{chart}
+\end{equation}
+This follows by multiplying $C\Om C=\Om$ in blocks. Conversely the displayed matrix is positive by its Schur complement and satisfies the purity identity. For $h=R_{12}$,
+\begin{equation}
+ D=A_0 B_0/\Delta+\Delta h^2,\qquad
+ L=-\Delta h\quad\text{if }(u,v)=(q_1,q_2). \label{DL}
+\end{equation}
+Both formulas in physical position coordinates are symmetric under the mode swap.
+
+\hd{Restricting to a hyperplane}
+Every three-dimensional subspace $W$ has the form $w^\Om=\{v:\Om(v,w)=0\}$, with radical line $\R w$. Choose a canonical pair $e,k$ in $W$. Complete $(e,k,w)$ by a conjugate to $w$ commuting with $e,k$. In this basis the possible restrictions $K=C|_W$ are exactly
+\begin{equation}
+ K=\by S+dzz\T&dz\\ dz\T&d\ey,\qquad
+ S>0,\quad \det S=1,\quad d>0,\quad z\in\R^2. \label{restriction}
+\end{equation}
+Indeed $\det K=K_{33}$ follows from the inverse of a pure covariance, or from \eqref{chart}. To realize \eqref{restriction}, start with a product covariance $S\oplus\diag(d,1/d)$ and replace $e,k$ by $e+z_1w,k+z_2w$. Replace the conjugate of $w$ by itself plus $z_2e-z_1k+\lambda w$. These four quadratures are canonical. The free $\lambda$ supplies the missing shear. These extensions are smooth and semialgebraic in the parameters.
+
+In an arbitrary ordered basis $v_1,v_2,v_3$ of $W$, put
+\[
+ w_*=(\Om(v_2,v_3),\Om(v_3,v_1),\Om(v_1,v_2))\T.
+\]
+The condition becomes $K>0$, $\det K=w_*\T K w_*$. This follows from the determinant change of basis, since $\sum_i(w_*)_i v_i$ is the old radical vector multiplied by the basis determinant.
+
+\phead{03 \quad / \quad ADAPTIVE LOWER BOUND}{An unobserved shear}
+Suppose a four-setting strategy succeeds. Simulate it while skipping zero directions and proportional repeats, appending fresh settings if it stops early. We can assume its first two directions $v_1,v_2$ are independent. Choose $k_1>0$ for the first answer, and after $v_2$ is selected choose $k_2>0$ with
+\[
+ k_1k_2>\Om(v_1,v_2)^2.
+\]
+These answers are attainable, for example by the hyperplane construction in Section 05 using any independent third direction. The actual third direction $v_3$ is now fixed. Let $W$ be any hyperplane containing these three directions. All measurements in $W$ are insensitive to a shear along its radical $w$.
+
+\textbf{Lemma 2.} Unless $\R w=\R q_1$ or $\R q_2$, there is a one-parameter family of pure states with the prescribed first two readings and constant restriction to $W$, on which no single additional variance determines the rate.
+
+\hd{Case 1. The radical has a component on each mode}
+Write $w=u+v$ for the two nonzero local components and choose conjugates $P,Q$. Thus $W=\spn(u,v,P-Q)$. In \eqref{chart} take
+\[
+ R=\by m+h&h\\ h&n+h\ey,\qquad
+ q_1=\alpha u+\beta P,\qquad q_2=\gamma v+\delta Q .
+\]
+Varying $h$ leaves the restriction to $W$ fixed. Write $M=\alpha+\beta m$, $N=\gamma+\delta n$. Expanding the determinant in Section 02 gives $D=A_0B_0/\Delta+\Delta h^2$ and $L=L_0+L_1h+L_2h^2$, with
+\[
+ L_1=-\Delta MN+\frac{\beta\delta(A_0+x_0)(B_0+x_0)}{\Delta},
+ \qquad L_2=-\Delta(\delta M+\beta N).
+\]
+We show in Section 04 that $X,m,n$ can be chosen with the first two answers as prescribed and $L_1\ne0$. Any last variance outside $W$ is quadratic in $h$ with positive leading coefficient, since its momentum part adds a nonzero multiple of $h(u+v)$. Its two equal-reading branches are related by $h\mapsto 2h_*-h$ for some fixed vertex $h_*$. But $f(D)=2/D+O(D^{-2})$, so
+\[
+ L f(D)=2L_2/\Delta+2L_1/(\Delta h)+O(h^{-2}).
+\]
+The nonzero odd term precludes that reflection symmetry. A last variance in $W$ is constant and fails as well.
+
+\hd{Case 2. The radical is local and tilted away from the coupling}
+After a possible swap let $w=v$ be on mode 2, $u=q_1$, and $q_2=\gamma v+\delta Q$ with $\delta\ne0$. Now $W=\spn(u,v,P)$. Set $R_{11}=m,R_{12}=h$ and vary $R_{22}$. The value $D$ is fixed. The slope of $L$ is $-\delta\Delta h$, since increasing $R_{22}$ adds a multiple of $v$ to $Q$. Choose $h\ne0$ as shown in Section 04. Then $D>1$ and the rate is nonconstant affine, while a last variance is constant or quadratic with a vertex. This proves the lemma subject to the choices below.
+
+\phead{04 \quad / \quad ADAPTIVE LOWER BOUND}{Realizing the first two answers}
+This step ensures that Lemma 2 works even if the third direction was selected using both observed numbers. In the two cases in Section 03 let
+\[
+ (\eta,z)=\big((1,-1)\T,(m,-n)\T\big)
+ \quad\text{or}\quad
+ (\eta,z)=\big((1,0)\T,(m,h)\T\big),
+\]
+respectively. The probes in $W$ have position part $r$ and momentum part $t\eta$. Their doubled variance by \eqref{chart} is
+\begin{equation}
+ (r+tz)\T X(r+tz)+t^2\eta\T X^{-1}\eta. \label{ellipse}
+\end{equation}
+In Case 2 we must avoid one line in $z$-space. In Case 1, when $\beta\delta=0$, $L_1$ is either already nonzero or vanishes on just one line. For $\beta\delta\ne0$, the equation to avoid is
+\begin{equation}
+ (z_1+\alpha/\beta)(z_2-\gamma/\delta)
+       =(X^{-1}\eta)_1(X^{-1}\eta)_2 . \label{bad}
+\end{equation}
+This follows by substituting $X^{-1}\eta=((B_0+x_0),-(A_0+x_0))\T/\Delta$.
+
+\hd{Zero or one momentum component among the two probes}
+If both $t$'s vanish, the two independent position directions admit a positive $X$ giving the two answers, and $z$ is free. If exactly one $t$ vanishes, relabel it as the first and rescale the other probe to $t=1$, rescaling its answer accordingly. Write $A,B$ for the answers in that order. Choose $X$ diagonal as a form in a basis $(r_1,\ell)$, with entries $A,T$. Then
+$\eta\T X^{-1}\eta=(\eta\T r_1)^2/A+(\eta\T\ell)^2/T<B$
+for large $T$ by strict uncertainty. The second equation \eqref{ellipse} gives a nondegenerate ellipse in $z$. Neither a line nor the rectangular hyperbola (possibly two lines) in \eqref{bad} contains such an ellipse.
+
+\hd{Two nonzero momentum components}
+Normalize both $t$'s to one. Set $e=r_2-r_1\ne0$, let $A,B$ be the rescaled answers, and set $s=A+B$. Choose $X$ diagonal as a form in $(e,\ell)$ with entries $s,T$. Equivalently $X^{-1}=ee\T/s+\ell\ell\T/T$. The two solutions are
+\[
+ z=z_0\pm\rho\ell,\quad z_0=-r_1-(A/s)e,\qquad
+ \rho^2=\frac{AB-(\eta\T e)^2}{sT}-\frac{(\eta\T\ell)^2}{T^2}.
+\]
+Substitution verifies both claims. Strict uncertainty gives $\rho^2>0$ for large $T$. Choose $\ell$ generic so the two points cannot both lie on the forbidden line. If \eqref{bad} held for both signs and all large $T$, average the two equations. The coefficients of $T^{-2}$ would be $-(\eta\T\ell)^2\ell_1\ell_2$ on the left and its positive-sign counterpart on the right. Choose $\ell$ so this product is nonzero. This contradiction proves Lemma 2.
+
+\phead{05 \quad / \quad ADAPTIVE LOWER BOUND}{When the hidden shear preserves the rate}
+If the first three directions span at most a plane, their symplectic orthogonal has dimension at least two. It contains a vector outside the union of the two physical position lines. Taking this vector as $w$ invokes Lemma 2. The same lemma treats every independent triple except one lying in $W=q_j^\Om$. By mode symmetry the remaining case is
+$W=\spn(q_1,p_1,q_2)$.
+
+\hd{A cubic surface of compatible states}
+Use $v_1,v_2,v_3$ as basis of $W$. Let $K$ have diagonal $(k_1,k_2,k_3)$ and variables $y=(K_{23},K_{13},K_{12})$. The equation is
+\[
+ F(y)=\det K-w_*\T K w_*=0.
+\]
+For some choice of $k_3$ this contains a smooth open surface patch with $K>0$. In fact for \emph{any} hyperplane basis choose $K_{12}$ so that the leading block $H$ has $\det H>(w_*)_3^2$. With $r=(K_{13},K_{23})\T$ and $p=((w_*)_1,(w_*)_2)\T$, solve
+\[
+ K_{33}=r\T H^{-1}r+
+ \frac{(p+(w_*)_3 H^{-1}r)\T H(p+(w_*)_3 H^{-1}r)}
+      {\det H-(w_*)_3^2}.
+\]
+For generic $r$ the second term is positive and the derivative of this strictly convex quadratic is nonzero. Freeze that third answer. All states in the resulting patch have the same prefix, and \eqref{restriction} supplies smooth pure extensions.
+
+The cubic $F$ is irreducible over $\R$. Its top part is $2y_1y_2y_3$, so a linear factor would fix one $y_i$ to a constant. Substitution leaves nonzero squares of the other two variables from the positive diagonal entries. A polynomial vanishing on an open smooth patch must therefore be divisible by $F$. Indeed, eliminate a coordinate in which the patch is a graph. Coprime polynomials would have nonzero resultant vanishing on an open planar set.
+
+\hd{Two independent quantities remain}
+In the physical basis $D,L$ are respectively the $33$ and $23$ entries of the adjugate. Under a change of basis they become $\ell\T(\adj K)\ell$ and $\ell\T(\adj K)m$ for independent fixed vectors $\ell,m$, absorbing the determinant factors. Permute indices so $\ell_1m_2-\ell_2m_1\ne0$. If $(D,L)$ had rank less than two throughout the patch, $F$ would divide the Jacobian $J=\det\partial(F,D,L)/\partial(y_1,y_2,y_3)$. Its degree-four part at $y_3=0$ is
+\[
+ -4y_1y_2(\ell_1 y_1-\ell_2 y_2)^2(\ell_1m_2-\ell_2m_1).
+\]
+Indeed the quadratic parts of $D,L$ there are $-Z^2,-Z(m_1y_1-m_2y_2)$ with $Z=\ell_1y_1-\ell_2y_2$, and the top gradient of $F$ is $(0,0,2y_1y_2)$. This nonzero restriction contradicts divisibility by the top cubic $2y_1y_2y_3$. Lemma 1 rules out the last setting, completing the adaptive lower bound.
+
+\phead{06 \quad / \quad FIXED LOWER BOUND}{Five directions in a hyperplane}
+Consider any five fixed directions. If their span is proper, Lemma 2 rules them out whenever they lie in a hyperplane with radical different from the two coupling lines. Indeed one may prescribe any two strictly feasible readings for auxiliary independent probes in that hyperplane. All five actual readings are then constant along the family. It remains to treat $W=\spn(q_1,p_1,q_2)$ up to a swap, with the directions spanning $W$.
+
+In the physical basis of $W$, the five linear readings of the six entries of $K$ have a nonzero common kernel element
+\[
+ B=\by E&h\\ h\T&j\ey.
+\]
+It is indefinite since a semidefinite form vanishing on a spanning set must be zero. On the positive cone define $\Phi(K)=\log\det S$, where $S$ is the Schur complement of $K_{33}$ in \eqref{restriction}. The physical restrictions have $\Phi=0$. Along $K+tB$ at $t=0$, put $G=E-hz\T-zh\T+jzz\T$. Differentiating gives
+\[
+ \Phi'=\tr(S^{-1}G),\qquad
+ \Phi''=-\tr((S^{-1}G)^2)-\tfrac2d(h-jz)\T S^{-1}(h-jz).
+\]
+An open nonempty set of $z$ makes $G$ indefinite. It is the restriction of $B$ to the graph $(v,-z\T v)$. Planes containing a positive and a negative direction exist and may be perturbed to such graphs. Choose $S>0$ of determinant one with $\tr(S^{-1}G)=0$ by balancing the two eigenvalues. Then $\Phi''<0$ for every $d>0$.
+
+\hd{The rate would have zero directional derivative at every such tangency}
+Perturb the upper block of $K$ by $\epsilon I$ with $\epsilon>0$. Along the parallel line in direction $B$ there are now two nearby roots of $\Phi=0$, one on each side of zero, tending to zero as $\epsilon\downarrow0$. This follows from the strict quadratic maximum and the increase at zero. They give identical readings and have pure extensions. Where $D>1$, equality of their rates implies $\partial_B(L f(D))=0$ at the tangency by the mean value theorem.
+
+\hd{Every nonzero kernel violates this condition}
+Write $z^\perp=(-z_2,z_1)\T$. At the tangency
+\[
+ D=1+d z\T S^{-1}z,\quad L=-d\,e_2\T S^{-1}z,\quad
+ \partial_BD=\tr((\adj S)E)+d(z^\perp)\T E z^\perp.
+\]
+If $E\ne0$, choose $z$ with $(z^\perp)\T E z^\perp\ne0$ in the open set above. We may choose $S$ with $e_2\T S^{-1}z\ne0$. Otherwise the linear functional $T\mapsto e_2\T Tz$ would vanish on the open positive part of $\tr(TG)=0$ by scaling, forcing $G$ proportional to $(ze_2\T+e_2z\T)/2$. This contradicts $(z^\perp)\T G z^\perp=(z^\perp)\T E z^\perp\ne0$.
+
+\phead{07 \quad / \quad FIXED LOWER BOUND}{Four independent directions}
+For the preceding $E\ne0$ case, varying $d>0$ would now give
+\[
+ \frac{f'(D)}{f(D)}=-\frac{\partial_B L}{L\,\partial_B D}
+\]
+away from isolated zeros. The right side is rational in $d$ since the entries of $K$ are affine in $d$. The left side behaves as $-1/[(D-1)\log(4/(D-1))]$ as $d\downarrow0$, impossible for a rational function. If $E=0$ then $h\ne0$ by indefiniteness, $\partial_BD=0$, and $\partial_B L=bh_1-ah_2$ has coefficient $z_1(z_2h_1-z_1h_2)$ in $d$. Choose $z$ in the open set making this nonzero. Again constancy fails. This finishes the proper-span case.
+
+\hd{The full-span case}
+Suppose four of the five directions are a basis of the four-dimensional quadrature space. We prove that at some pure state, the four readings together with $D,L$ have rank six. Holding those four readings fixed leaves a two-dimensional patch with $D,L$ as coordinates. Lemma 1 then rules out even an adaptively selected fifth setting after those four fixed readings.
+
+Use physical positions in \eqref{chart} and set
+\[
+ X=\by r^2&\rho rs\\\rho rs&s^2\ey,\qquad
+ R=\by \lambda U/r & -L/\Delta\\ -L/\Delta&\lambda V/s\ey,
+ \qquad rs=F(\rho)=\frac{|L|}{\sqrt{D(1-\rho^2)-1}} .
+\]
+Here $r,s>0$, $0<\rho<1$, $L\ne0$, $D(1-\rho^2)>1$ and $\lambda>0$ is a fixed large scalar. Equation \eqref{DL} verifies these are local coordinates $(D,L,U,V,r,\rho)$ with $s=F(\rho)/r$. We need rank four on the four coordinates varying at fixed $D,L$.
+
+Write a basis direction as $(h,p)$, with position and momentum parts in $\R^2$. Its variance is quadratic in $\lambda$ with leading coefficient
+\[
+ P_p=U^2p_1^2+2\rho UVp_1p_2+V^2p_2^2.
+\]
+If two rows have the same $p$, subtract their readings. With $h$ now the difference of their position parts, the coefficient of $\lambda$ is
+\[
+ 2G_{h,p}=2h_1r(Up_1+\rho Vp_2)+2h_2s(\rho Up_1+Vp_2).
+\]
+A pure position row gives $H_h=h_1^2r^2+2\rho h_1h_2rs+h_2^2s^2$. These formulas follow from $(h+Rp)\T X(h+Rp)+p\T X^{-1}p$. We will use the top powers after constant row operations. A nonzero Jacobian for their coefficients implies a nonzero actual Jacobian for all sufficiently large finite $\lambda$.
+
+\phead{08 \quad / \quad FIXED LOWER BOUND}{Four readings at fixed $D$ and $L$}
+The momentum projections span $\R^2$. Group their nonzero vectors by projective direction, rescaling rows to give identical $p$ within each group. Rescaling a quadrature multiplies its variance by a known nonzero factor.
+
+\hd{At least three distinct momentum directions}
+Choose three representatives. Their matrices $pp\T$ span the symmetric $2\times2$ matrices, since a nonzero binary quadratic form has at most two distinct projective zeros. Thus their $P_p$ give rank three in $U,V,\rho$ when $UV\ne0$. If the remaining direction is purely positional, its derivative in $r$ at $s=F/r$ is generically nonzero, because $H_h=h_1^2r^2+2\rho h_1h_2F+h_2^2F^2/r^2$ and $h\ne0$.
+
+Otherwise take a nonzero relation $\sum_i c_i p_i p_i\T=0$ as the fourth row operation. Here $c_4\ne0$ by independence of the first three projected tensors. The fourth coefficient at order $\lambda$ is $2\sum_i c_iG_{h_i,p_i}$. The terms involving the common off-diagonal part of $R$ cancel by the relation. Its $r$-derivative divided by two is
+\[
+ \sum_i c_i\big[h_{i1}(Up_{i1}+\rho Vp_{i2})
+      -(s/r)h_{i2}(\rho Up_{i1}+Vp_{i2})\big].
+\]
+This cannot vanish identically in $U,V,\rho,r$ since that would give $\sum_i c_i p_i h_i\T=0$ as well. Combining the two zero matrices gives $\sum_i c_i p_i(h_i,p_i)\T=0$. The four directions form a basis and all $p_i$ are nonzero, a contradiction.
+
+\hd{Exactly two distinct momentum directions}
+Keep one representative $p,p'$ of each. The remaining two rows become pure position readings or differences as above. Their position vectors $h,k$ are independent by the basis property. Ignoring nonzero constant factors, the four leading functions are $P_p,P_{p'},J_h,J_k$, each $J$ being an $H$ or a $G$ with the corresponding momentum.
+
+Fix $U,V,r,s,\rho$ temporarily. Vary $D>1/(1-\rho^2)$ and choose $L$ to retain this $rs$. Then
+\[
+ F'(\rho)=rs\frac{D\rho}{D(1-\rho^2)-1}
+\]
+ranges over an interval. In the Jacobian with columns $U,V,r,\rho$ at fixed $D,L$, the $r$ column uses $\partial_r-(s/r)\partial_s$ and the last uses $\partial_\rho+(F'/r)\partial_s$. The determinant is affine in $F'$ with coefficient
+\[
+ \frac1r\det\frac{\partial(P_p,P_{p'})}{\partial(U,V)}
+           \det\frac{\partial(J_h,J_k)}{\partial(r,s)} .
+\]
+At the formal polynomial evaluation $\rho=1$, $P_p=(Up_1+Vp_2)^2$, and the $(r,s)$ gradient of each $J_h$ is a generically nonzero multiple of $h$. Both determinants are therefore generically nonzero there and hence for some $\rho<1$ close to one. Choose $F'$ avoiding the single possible root. This proves rank four and completes the theorem. \hfill$\square$
+
+\phead{09 \quad / \quad EXAMPLE AND VERIFICATION}{The same five readings can hide opposite signs}
+The following pair illustrates the hyperplane obstruction. In the order $(q_1,p_1,q_2)$ take
+\[
+ K_+=\by 11&7&3\\7&5&2\\3&2&1\ey,\qquad
+ K_-=\by 10&7&3\\7&6&2\\3&2&1\ey .
+\]
+Both arise from \eqref{restriction} with $d=1$, $z=(3,2)\T$ and positive Schur complements of determinant one. In particular these are restrictions of pure states. Their difference is $\diag(1,-1,0)$, invisible to all five directions below.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quadrature & $V$ on $K_+$ & $V$ on $K_-$ \\ \midrule
+$q_1+p_1$ & 30 & 30\\
+$q_1-p_1$ & 2 & 2\\
+$q_1+p_1+q_2$ & 41 & 41\\
+$q_1-p_1+q_2$ & 5 & 5\\
+$q_2$ & 1 & 1\\ \midrule
+$D$ & 6 & 11\\
+$L$ & $-1$ & $+1$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For $g>0$ the rates are $-g f(6)/2$ and $+g f(11)/2$. The example defeats this particular fixed design. The preceding lower bounds quantify over all designs.
+
+\hd{What the computational checks establish}
+In the ancillary files, run \texttt{python checks.py} with SymPy installed. The script verifies the two polarization protocols, the cubic Jacobian coefficient, a tangency and the pair above, the shear expansion, and seven exact examples of the full-span rank calculation. All examples use synthetic covariances. The general lower bounds rely on the proofs, independently of these examples.
+
+\hd{Sources and conventions}
+[1] Manuel Villegas, \emph{Constraint-Reduced Kinetic Positivity Is Not an Entropy Law: An Exact Gaussian Modular-Response Counterexample}, unpublished manuscript, v1.1, May 2026, Section 4, Proposition 1, equations (8)--(15). Its covariance is $\Sigma=C/2$.
+
+[2] Manny Villegas, \href{https://github.com/Droptops/one-extra-variance/releases/tag/v1}{\emph{One extra variance. Sharp setting counts for pure Gaussian tomography}}, v1, 16 December 2026. The comparison uses the unrestricted scalar-variance theorem with two modes. Its full-state lower bound is not used in the rate proof.
+
+[3] C. Weedbrook et al., \href{https://arxiv.org/abs/1110.3234}{\emph{Gaussian quantum information}}, Rev. Mod. Phys. \textbf{84}, 621 (2012), equations (46)--(47).
+
+[4] M. Coste, \href{https://arxiv.org/abs/2611.31550}{\emph{An introduction to semialgebraic geometry}}, Theorem 2.3.
+
+\hd{Use of AI}
+OpenAI Codex was used to develop the measurement protocols and lower-bound proofs, write and run the symbolic checks, and draft and revise the manuscript. This preprint has not undergone external peer review.
+\end{document}
